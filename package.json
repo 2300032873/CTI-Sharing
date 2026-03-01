@@ -1,0 +1,38 @@
+{
+  "name": "cti-exchange",
+  "version": "1.0.0",
+  "description": "Blockchain-based Cyber Threat Intelligence Exchange",
+  "scripts": {
+    "setup": "npm install && cd frontend && npm install",
+    "chain": "npx hardhat node",
+    "deploy": "npx hardhat run scripts/deploy.js --network localhost",
+    "backend": "node backend/server.js",
+    "frontend": "cd frontend && vite --host 0.0.0.0 --port 3000",
+    "dev": "concurrently \"npm run chain\" \"npm run deploy\" \"npm run backend\" \"npm run frontend\"",
+    "dev:sequential": "npm run setup && npm run chain & sleep 5 && npm run deploy & sleep 3 && npm run backend & sleep 2 && npm run frontend",
+    "start": "npm run dev",
+    "build": "cd frontend && vite build",
+    "preview": "cd frontend && vite preview"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0",
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "ethers": "^6.8.1",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.18.0",
+    "@tanstack/react-query": "^5.0.5",
+    "react-hot-toast": "^2.4.1",
+    "lucide-react": "^0.292.0",
+    "tailwindcss": "^3.3.5",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "@vitejs/plugin-react": "^4.1.1",
+    "vite": "^4.5.0"
+  }
+}
